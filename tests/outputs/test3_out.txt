@@ -1,0 +1,4 @@
+Digite os elementos do vetor A:
+Digite os elementos do vetor B:
+Soma: 0 1
+Subtração: -2 -1

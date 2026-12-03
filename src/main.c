@@ -18,10 +18,10 @@ int main() {
     int *vetA = cria_vetor_vazio(tam);
     int *vetB = cria_vetor_vazio(tam);
 
-    printf("\nDigite os elementos do vetor A:\n");
+    printf("Digite os elementos do vetor A:\n");
     vetA = inicializa_vetor(vetA, tam);
 
-    printf("\nDigite os elementos do vetor B:\n");
+    printf("Digite os elementos do vetor B:\n");
     vetB = inicializa_vetor(vetB, tam);
 
     free(vetA);
