@@ -7,7 +7,8 @@
 
 int main() {
     int tam;
-    printf("Digite o tamanho dos vetores (valor máximo %d): ", MAX);
+    int result = 0;
+    printf("Digite o tamanho dos vetores (valor máximo %d):", MAX);
     scanf("%d", &tam);
 
     if (tam <= 0 || tam > MAX) {

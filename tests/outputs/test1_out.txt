@@ -1,3 +1,4 @@
+Digite o tamanho dos vetores (valor máximo 50):
 Digite os elementos do vetor A:
 Digite os elementos do vetor B:
 Soma: 4 4 4
