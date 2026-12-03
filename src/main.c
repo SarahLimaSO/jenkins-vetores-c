@@ -7,7 +7,6 @@
 
 int main() {
     int tam;
-    int result = 0;
     printf("Digite o tamanho dos vetores (valor máximo %d):", MAX);
     scanf("%d", &tam);
 
@@ -25,7 +24,16 @@ int main() {
     printf("Digite os elementos do vetor B:\n");
     vetB = inicializa_vetor(vetB, tam);
 
+    int *result = soma_vet(vetA, vetB, tam);
+    
+    printf("Soma: ");
+    for(int i = 0; i < tam; i++){
+        printf("%d ", result[i]);
+    }
+    printf("\n");
+
     free(vetA);
     free(vetB);
+    free(result);
     return 0;
 }

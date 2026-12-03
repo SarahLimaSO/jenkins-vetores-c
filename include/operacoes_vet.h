@@ -1,0 +1,1 @@
+int *soma_vet(int* vetA, int *vetB, int tam);
