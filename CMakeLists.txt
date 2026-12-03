@@ -12,3 +12,40 @@ add_executable(op-vetores
 )
 
 target_include_directories(op-vetores PRIVATE include)
+option(ENABLE_COVERAGE "Habilita cobertura de codigo" OFF)
+
+if(ENABLE_COVERAGE)
+    target_compile_options(op-vetores PRIVATE --coverage)
+    target_link_options(op-vetores PRIVATE --coverage)
+endif()
+
+enable_testing()
+
+add_test(
+    NAME teste_1
+    COMMAND bash
+        ${CMAKE_SOURCE_DIR}/tests/executa_testes.sh
+        $<TARGET_FILE:op-vetores>
+        ${CMAKE_SOURCE_DIR}/tests/inputs/test1_in.txt
+        ${CMAKE_SOURCE_DIR}/tests/outputs/test1_out.txt
+        0
+)
+add_test(
+    NAME teste_2
+    COMMAND bash
+        ${CMAKE_SOURCE_DIR}/tests/executa_testes.sh
+        $<TARGET_FILE:op-vetores>
+        ${CMAKE_SOURCE_DIR}/tests/inputs/test2_in.txt
+        ${CMAKE_SOURCE_DIR}/tests/outputs/test2_out.txt
+        1
+)
+
+add_test(
+    NAME teste_3
+    COMMAND bash
+        ${CMAKE_SOURCE_DIR}/tests/executa_testes.sh
+        $<TARGET_FILE:op-vetores>
+        ${CMAKE_SOURCE_DIR}/tests/inputs/test3_in.txt
+        ${CMAKE_SOURCE_DIR}/tests/outputs/test3_out.txt
+        0
+)
