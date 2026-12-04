@@ -154,7 +154,7 @@ Atualmente, estão configurados quatro casos de teste:
 - `teste_1`
 - `teste_2`
 - `teste_3`
-- `teste_4`: soma e subtração de vetores com 45 elementos
+- `teste_4`
 
 ### Análise estática
 
