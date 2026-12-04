@@ -151,10 +151,10 @@ Os testes são definidos no `CMakeLists.txt` e executados por meio do script `te
 
 Atualmente, estão configurados quatro casos de teste:
 
-- `teste_1`
-- `teste_2`
-- `teste_3`
-- `teste_4`
+- `teste_1`: vetores pequenos com valores positivos
+- `teste_2`: tamanho inválido acima do limite máximo
+- `teste_3`: valores negativos, positivos e zero
+- `teste_4`: vetores maiores com 45 elementos
 
 ### Análise estática
 
