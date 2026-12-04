@@ -1,86 +1,77 @@
-
 pipeline {
     agent any
 
     options {
-        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
     }
 
     stages {
         stage('Checkout') {
-            agent {
-                docker {
-                    image 'jenkins-vetores-ci:1.0'
-                    reuseNode true
-                }
-            }
             steps {
-                checkout scm
+                sh '''
+                    set -eu
+
+                    docker volume create jenkins-vetores-workspace
+
+                    docker run --rm \
+                        -v jenkins-vetores-workspace:/workspace \
+                        alpine:latest \
+                        sh -c "find /workspace -mindepth 1 -maxdepth 1 -exec rm -rf {} +"
+
+                    bash -o pipefail -c '
+                        tar \
+                            --exclude="./.git" \
+                            --exclude="./build" \
+                            --exclude="./coverage" \
+                            -czf - . |
+                        docker run -i --rm \
+                            -v jenkins-vetores-workspace:/workspace \
+                            alpine:latest \
+                            tar -xzf - -C /workspace
+                    '
+
+                    docker compose -f compose/checkout.yaml run --build --rm checkout
+                '''
             }
         }
 
         stage('Análise estática') {
-            agent {
-                docker {
-                    image 'jenkins-vetores-ci:1.0'
-                    reuseNode true
-                }
-            }
             steps {
-                sh 'cppcheck --enable=all --inconclusive --std=c11 -I include src/ include/'
+                sh 'docker compose -f compose/analiseEstatica.yaml run --rm analise-estatica'
             }
         }
 
         stage('Build') {
-            agent {
-                docker {
-                    image 'jenkins-vetores-ci:1.0'
-                    reuseNode true
-                }
-            }
             steps {
-                sh 'cmake -S . -B build -DENABLE_COVERAGE=ON'
-                sh 'cmake --build build'
+                sh 'docker compose -f compose/build.yaml run --rm build'
             }
         }
 
         stage('Test') {
-            agent {
-                docker {
-                    image 'jenkins-vetores-ci:1.0'
-                    reuseNode true
-                }
-            }
             steps {
-                sh 'find build -type f -name "*.gcda" -delete'
-
                 catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    sh 'ctest --test-dir build --output-on-failure'
+                    sh 'docker compose -f compose/test.yaml run --rm test'
                 }
             }
         }
 
         stage('Code Coverage') {
-            agent {
-                docker {
-                    image 'jenkins-vetores-ci:1.0'
-                    reuseNode true
-                }
-            }
             when {
                 expression {
                     currentBuild.currentResult == 'SUCCESS'
                 }
             }
             steps {
-                sh 'mkdir -p coverage'
+                sh 'docker compose -f compose/coverage.yaml run --rm coverage'
 
                 sh '''
-                    gcovr --root . \
-                        --filter 'src/' \
-                        --print-summary \
-                        --html-details coverage/index.html \
-                        build
+                    bash -o pipefail -c '
+                        docker run --rm \
+                            -v jenkins-vetores-workspace:/workspace:ro \
+                            alpine:latest \
+                            tar -czf - -C /workspace coverage |
+                        tar -xzf - -C "$WORKSPACE"
+                    '
                 '''
 
                 archiveArtifacts artifacts: 'coverage/**',
