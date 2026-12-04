@@ -1,0 +1,13 @@
+services:
+  build:
+    image: jenkins-vetores-ci:1.0
+    working_dir: /workspace
+    volumes:
+      - workspace:/workspace
+    command: >
+      sh -c "cmake -S . -B build -DENABLE_COVERAGE=ON &&
+             cmake --build build"
+
+volumes:
+  workspace:
+    name: jenkins-vetores-workspace

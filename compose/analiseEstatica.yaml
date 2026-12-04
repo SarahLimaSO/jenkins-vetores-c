@@ -1,0 +1,13 @@
+services:
+  analise-estatica:
+    image: jenkins-vetores-ci:1.0
+    working_dir: /workspace
+    volumes:
+      - workspace:/workspace:ro
+    command: >
+      sh -c "cppcheck --enable=all --inconclusive --std=c11
+      -I include src/ include/"
+
+volumes:
+  workspace:
+    name: jenkins-vetores-workspace

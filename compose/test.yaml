@@ -1,0 +1,13 @@
+services:
+  test:
+    image: jenkins-vetores-ci:1.0
+    working_dir: /workspace
+    volumes:
+      - workspace:/workspace
+    command: >
+      sh -c "find build -type f -name '*.gcda' -delete &&
+             ctest --test-dir build --output-on-failure"
+
+volumes:
+  workspace:
+    name: jenkins-vetores-workspace

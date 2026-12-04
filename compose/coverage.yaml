@@ -1,0 +1,14 @@
+services:
+  coverage:
+    image: jenkins-vetores-ci:1.0
+    working_dir: /workspace
+    volumes:
+      - workspace:/workspace
+    command: >
+      sh -c "mkdir -p coverage &&
+      gcovr --root . --filter 'src/' --print-summary
+      --html-details coverage/index.html build"
+
+volumes:
+  workspace:
+    name: jenkins-vetores-workspace
