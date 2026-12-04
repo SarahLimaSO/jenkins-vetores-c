@@ -1,5 +1,8 @@
 services:
   checkout:
+    build:
+      context: ..
+      dockerfile: Dockerfile
     image: jenkins-vetores-ci:1.0
     working_dir: /workspace
     volumes:
