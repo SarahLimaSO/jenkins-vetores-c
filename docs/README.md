@@ -149,11 +149,12 @@ ctest --test-dir build --output-on-failure
 
 Os testes são definidos no `CMakeLists.txt` e executados por meio do script `tests/executa_testes.sh`, que compara a saída do programa com os resultados esperados.
 
-Atualmente, estão configurados três casos de teste:
+Atualmente, estão configurados quatro casos de teste:
 
 - `teste_1`
 - `teste_2`
 - `teste_3`
+- `teste_4`: soma e subtração de vetores com 45 elementos
 
 ### Análise estática
 

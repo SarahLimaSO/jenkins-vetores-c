@@ -49,3 +49,13 @@ add_test(
         ${CMAKE_SOURCE_DIR}/tests/outputs/test3_out.txt
         0
 )
+
+add_test(
+    NAME teste_4
+    COMMAND bash
+        ${CMAKE_SOURCE_DIR}/tests/executa_testes.sh
+        $<TARGET_FILE:op-vetores>
+        ${CMAKE_SOURCE_DIR}/tests/inputs/test4_in.txt
+        ${CMAKE_SOURCE_DIR}/tests/outputs/test4_out.txt
+        0
+)
