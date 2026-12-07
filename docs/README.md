@@ -105,6 +105,8 @@ O pipeline está organizado em cinco etapas:
 4. **Test:** remove os dados de cobertura de execuções anteriores e executa os testes automatizados configurados no CTest.
 5. **Code Coverage:** utiliza o gcovr para processar os dados gerados durante os testes, apresentar os percentuais de cobertura no console e gerar um relatório HTML detalhado, armazenado como artefato do build no Jenkins.
 
+Para padronizar o ambiente dessas etapas, os stages executam serviços isolados por Docker Compose. Os arquivos em `compose/` definem os containers de checkout, análise estática, build, testes e cobertura, enquanto um volume Docker compartilhado preserva o workspace e os resultados entre as etapas.
+
 A geração do relatório de cobertura ocorre somente quando os testes são executados com sucesso. Dessa forma, o percentual apresentado corresponde aos dados coletados na execução atual do conjunto de testes.
 
 A execução do pipeline permite verificar automaticamente a qualidade e a integridade do código durante o desenvolvimento, além de fornecer métricas para avaliar a abrangência dos testes automatizados.

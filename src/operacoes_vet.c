@@ -14,7 +14,7 @@ int *subtracao_vet(int* vetA, int *vetB, int tam){
     int* result = calloc(sizeof(int), tam);
 
     for (int i = 0; i < tam; i++) {
-        result[i] = vetA[i] - vetB[i]
+        result[i] = vetA[i] - vetB[i];
     }
     return result;
 }
